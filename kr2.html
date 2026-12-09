@@ -315,6 +315,16 @@ td:only-child{min-width:0}
 .keys kbd{margin:0 3px 0 0; opacity:.8}
 .empty{padding:28px; border:1px dashed var(--line-strong); border-radius:10px; color:var(--muted)}
 
+.fig{margin:4px 0; padding:8px 6px 2px; border:1px solid var(--line); border-radius:8px; background:var(--surface); max-width:640px}
+.fig svg{display:block; width:100%; height:auto}
+.fig text{font-family:var(--font-body); font-size:18px; font-weight:var(--w-mid); fill:var(--text)}
+.fig text.muted{fill:var(--muted); font-weight:400; font-size:17px}
+.fig .t-bad{fill:var(--bad-ink)} .fig .t-warn{fill:var(--warn-ink)} .fig .t-good{fill:var(--good-ink)}
+.fig .z-bad{fill:var(--bad-soft)} .fig .z-warn{fill:var(--warn-soft)} .fig .z-good{fill:var(--good-soft)}
+.fig .ax{stroke:var(--muted); stroke-width:2} .fig .axf{fill:var(--muted)}
+.fig .curve{fill:none; stroke:var(--accent); stroke-width:4; stroke-linecap:round; stroke-linejoin:round}
+.fig .lim{stroke:var(--text); stroke-width:1.5; stroke-dasharray:5 5}
+.fig .br{stroke:var(--text); stroke-width:2}
 /* ——— список вопросов ——— */
 .qhead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px}
 .qhead h1{font-family:var(--font-display); font-weight:var(--w-display); font-size:24px; letter-spacing:-.01em}
@@ -717,7 +727,7 @@ const QUESTIONS = [
   "n": "45",
   "g": "b",
   "q": "Закон Шелфорда. График «Пределы толерантности»",
-  "a": "\n==Закон толерантности Шелфорда== (американский эколог Виктор Шелфорд, 1913).\n\nОграничивать жизнь организма может ==не только минимум==, но и ==максимум== фактора (слишком мало или слишком много). Диапазон между ними — ==предел толерантности== (выносливости) организма по этому фактору.\n\n### График\nКривая имеет форму ==колокола==:\n- ось X — ==сила фактора== (например, температура);\n- ось Y — ==жизнеспособность== (или численность).\n\n### Зоны на графике\n| Зона | Что это |\n| ==Оптимум== | лучшие значения фактора, жизнь идёт лучше всего (вершина колокола) |\n| ==Пессимум== (зона стресса) | зоны выше и ниже оптимума, жизнедеятельность подавлена |\n| ==Пределы толерантности== | минимальное и максимальное значение фактора, за ними организм ==гибнет== |\n",
+  "a": "\n==Закон толерантности Шелфорда== (американский эколог Виктор Шелфорд, 1913).\n\nОграничивать жизнь организма может ==не только минимум==, но и ==максимум== фактора (слишком мало или слишком много). Диапазон между ними — ==предел толерантности== (выносливости) организма по этому фактору.\n\n### График\nКривая имеет форму ==колокола==:\n- ось X — ==сила фактора== (например, температура);\n- ось Y — ==жизнеспособность== (или численность).\n\n[[fig:shelford]]\n\n### Зоны на графике\n| Зона | Что это |\n| ==Оптимум== | лучшие значения фактора, жизнь идёт лучше всего (вершина колокола) |\n| ==Пессимум== (зона стресса) | зоны выше и ниже оптимума, жизнедеятельность подавлена |\n| ==Пределы толерантности== | минимальное и максимальное значение фактора, за ними организм ==гибнет== |\n",
   "s": "Ограничивает и ==минимум==, и ==максимум== фактора. График — ==колокол==: ==оптимум==, ==пессимум== (стресс), ==пределы толерантности== (за ними гибель)."
  },
  {
@@ -791,6 +801,7 @@ var $=function(id){return document.getElementById(id);};
 var root=document.documentElement;
 
 /* ——— разметка ответов ——— */
+var FIGS={shelford:'<svg viewBox="0 0 560 350" role="img" aria-label="График закона толерантности Шелфорда: кривая-колокол. Слева и справа зоны гибели, затем зоны пессимума, в центре оптимум. Расстояние между минимумом и максимумом — диапазон толерантности."><rect class="z-bad" x="50" y="36" width="80" height="214"/><rect class="z-warn" x="130" y="36" width="105" height="214"/><rect class="z-good" x="235" y="36" width="130" height="214"/><rect class="z-warn" x="365" y="36" width="105" height="214"/><rect class="z-bad" x="470" y="36" width="80" height="214"/><text class="t-bad" x="90" y="26" text-anchor="middle">Гибель</text><text class="t-warn" x="182" y="26" text-anchor="middle">Пессимум</text><text class="t-good" x="300" y="26" text-anchor="middle">Оптимум</text><text class="t-warn" x="417" y="26" text-anchor="middle">Пессимум</text><text class="t-bad" x="510" y="26" text-anchor="middle">Гибель</text><line class="ax" x1="50" y1="250" x2="552" y2="250"/><line class="ax" x1="50" y1="250" x2="50" y2="34"/><polygon class="axf" points="558,250 548,245 548,255"/><polygon class="axf" points="50,28 45,38 55,38"/><path class="curve" d="M50 250 L130 250 C190 250 240 72 300 72 C360 72 410 250 470 250 L552 250"/><line class="lim" x1="130" y1="36" x2="130" y2="258"/><line class="lim" x1="470" y1="36" x2="470" y2="258"/><text x="130" y="280" text-anchor="middle">Минимум</text><text x="470" y="280" text-anchor="middle">Максимум</text><line class="br" x1="130" y1="298" x2="470" y2="298"/><line class="br" x1="130" y1="292" x2="130" y2="304"/><line class="br" x1="470" y1="292" x2="470" y2="304"/><text x="300" y="322" text-anchor="middle">Диапазон толерантности</text><text class="muted" x="300" y="345" text-anchor="middle">Сила фактора (например, температура)</text><text class="muted" transform="translate(17 143) rotate(-90)" text-anchor="middle">Жизнеспособность</text></svg>'};
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function inline(s){return esc(s).replace(/==(.+?)==/g,'<mark class="k">$1</mark>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');}
 function md(src){
@@ -798,6 +809,8 @@ function md(src){
   while(i<L.length){
     var l=L[i];
     if(!l.trim()){i++;continue;}
+    var fg=/^\[\[fig:(\w+)\]\]$/.exec(l.trim());
+    if(fg&&FIGS[fg[1]]){out.push('<div class="fig">'+FIGS[fg[1]]+'</div>');i++;continue;}
     if(l.indexOf('### ')===0){out.push('<h3>'+inline(l.slice(4))+'</h3>');i++;continue;}
     if(l.charAt(0)==='|'){
       rows=[];
