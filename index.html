@@ -158,6 +158,9 @@ button,select{font:inherit;color:inherit}
 .rail{position:sticky; top:20px; display:flex; flex-direction:column; gap:18px}
 .brand-title{font-family:var(--font-display); font-weight:var(--w-display); font-size:22px; line-height:1.2; letter-spacing:-.01em}
 .brand-sub{color:var(--muted); font-size:14px}
+.site-nav{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.site-nav a{font-size:14px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;background:var(--surface);font-weight:var(--w-mid)}
+.site-nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .tabs{display:flex; gap:4px; padding:3px; background:var(--surface-2); border-radius:8px}
 .tabs a{
   flex:1; text-align:center; text-decoration:none; color:var(--muted);
@@ -377,6 +380,7 @@ td:only-child{min-width:0}
       <div class="brand">
         <p class="brand-title">Экология</p>
         <p class="brand-sub">Контрольная работа 1</p>
+        <nav class="site-nav" aria-label="Разделы"><a href="./" aria-current="page">КР1</a><a href="kr2.html">КР2</a><a href="zachet.html">Зачёт</a></nav>
       </div>
       <nav class="tabs" aria-label="Разделы">
         <a href="#study" id="tab-study">Учить</a>
